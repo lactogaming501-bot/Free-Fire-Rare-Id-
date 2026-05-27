@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Rewards Portal</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Card */
+        .container {
+            background-color: #1f2833;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            overflow: hidden;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* 16:9 Aspect Ratio Image Wrapper */
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: #121821;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Input Styles */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: #66fcf1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background-color: #121821;
+            border: 1px solid #45f3ff;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            box-shadow: 0 0 10px rgba(73, 218, 228, 0.5);
+        }
+
+        /* Button Styles */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Hidden Class for Switching Pages */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Page 2 Specific Styles */
+        .congrats-title {
+            color: #00ff66;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .congrats-text {
+            color: #c5c6c7;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        .result-box {
+            background-color: #121821;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 25px;
+            border-left: 4px solid #00ff66;
+        }
+
+        .result-item {
+            margin-bottom: 12px;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 600;
+            margin-top: 4px;
+            word-break: break-all;
+        }
+
+        /* Simple Animation */
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- 16:9 Image (Dono pages par dikhegi) -->
+        <div class="image-wrapper">
+            <!-- Aap yahan apni PNG image ka link 'src' me daal sakte hain -->
+            <img src="/hq720 (6).jpg" alt="Gaming Banner" id="bannerImg">
+        </div>
+
+        <!-- ================= PAGE 1: INPUT FORM ================= -->
+        <div id="page1">
+            <form id="rewardForm" onsubmit="generateRewards(event)">
+                <div class="input-group">
+                    <label for="userName">Your Name</label>
+                    <input type="text" id="userName" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="gameId">Your Game ID</label>
+                    <input type="text" id="gameId" placeholder="Enter your game ID" required>
+                </div>
+
+                <button type="submit" class="btn">Confirm</button>
+            </form>
+        </div>
+
+        <!-- ================= PAGE 2: CONGRATULATIONS ================= -->
+        <div id="page2" class="hidden">
+            <h2 class="congrats-title">🎉 Congratulations! 🎉</h2>
+            <p class="congrats-text">Hi <span id="displayLabel" style="color: #66fcf1; font-weight: bold;"></span>, your gaming reward account has been generated successfully!</p>
+            
+            <div class="result-box">
+                <div class="result-item">
+                    <div class="result-label">Generated Gmail</div>
+                    <div class="result-value" id="resEmail">example@gmail.com</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Password</div>
+                    <div class="result-value" id="resPassword">★ ★ ★ ★ ★ ★</div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="finalConfirm()">Confirm</button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Logic -->
+    <script>
+        function generateRewards(event) {
+            // Form submit hone par page reload hone se rokne ke liye
+            event.preventDefault(); 
+
+            // Inputs se data nikalna
+            const name = document.getElementById('userName').value;
+            const gameId = document.getElementById('gameId').value;
+
+            // Random Gmail aur Password generate karna
+            const cleanName = name.replace(/\s+/g, '').toLowerCase();
+            const randomNumber = Math.floor(1000 + Math.random() * 9000);
+            const generatedEmail = `${cleanName}${randomNumber}@gmail.com`;
+            
+            // Random password generation
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$";
+            let generatedPassword = "";
+            for (let i = 0; i < 10; i++) {
+                generatedPassword += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            // Page 2 par data set karna
+            document.getElementById('displayLabel').innerText = name;
+            document.getElementById('resEmail').innerText = generatedEmail;
+            document.getElementById('resPassword').innerText = generatedPassword;
+
+            // Page 1 ko chupana aur Page 2 ko dikhana
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function finalConfirm() {
+            // Final button click par kya hona chahiye (jaise page reload ya thanks message)
+            alert("Thank you! Your details have been successfully locked in.");
+            // Page ko wapas shuruat par laane ke liye reset:
+            document.getElementById('rewardForm').reset();
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
